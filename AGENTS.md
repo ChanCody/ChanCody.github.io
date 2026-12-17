@@ -39,10 +39,16 @@ npm run test:visual
 bundle exec al-folio upgrade audit
 bundle exec al-folio upgrade overrides audit
 bundle exec al-folio upgrade report
-docker compose up -d
+```
+
+For Docker checks, provide the repository root and commands below to the user.
+Only the user runs Docker, including through scripts. Use `sudo` on hosts that require it.
+
+```bash
+sudo docker compose up -d
 curl -fsS http://127.0.0.1:8080/al-folio/ >/dev/null
-docker compose logs --tail=80
-docker compose down
+sudo docker compose logs --tail=80
+sudo docker compose down
 ```
 
 Docker note: v1 uses `/srv/jekyll/bin/entry_point.sh` and serves from container-local `/tmp/_site` to avoid host bind-mount write deadlocks.
